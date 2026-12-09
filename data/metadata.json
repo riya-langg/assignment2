@@ -1,0 +1,432 @@
+{
+  "version": "3.0.0",
+  "last_updated": "2026-10-20T18:11:16.180928+00:00",
+  "total_items": 5,
+  "images": [
+    {
+      "id": "img_9bdc905787b3",
+      "title": "Minimalist Coffee Workspace",
+      "original_filename": "coffee_desk.jpg",
+      "mime_type": "image/jpeg",
+      "created_at": "2026-10-18T18:06:21.333823+00:00",
+      "updated_at": "2026-10-20T17:07:16.987689+00:00",
+      "caption": "A cozy workspace features a wooden table with a cup of coffee decorated with swan latte art, an open journal with handwritten notes, and a pen resting on the page. Next to the journal is a small potted succulent plant and a closed hardcover book. Soft natural lighting highlights the warm tones of the wood and complements the earthy colors of the scene.",
+      "short_title": "Cozy Coffee Writing Setup",
+      "tags": [
+        "coffee",
+        "latte art",
+        "journal",
+        "handwriting",
+        "pen",
+        "succulent",
+        "potted plant",
+        "wooden table",
+        "hardcover book",
+        "cozy workspace",
+        "natural light",
+        "writing setup"
+      ],
+      "primary_colors": [
+        "#ececea",
+        "#bfb09e",
+        "#9b8269",
+        "#dbd9d2"
+      ],
+      "dominant_mood": "cozy",
+      "active_version_id": "v0",
+      "versions": [
+        {
+          "version_id": "v0",
+          "version_number": 0,
+          "parent_version_id": null,
+          "created_at": "2026-10-18T18:06:21.333823+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\originals\\img_9bdc905787b3_v0.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_9bdc905787b3_v0_thumb.jpg",
+          "prompt": null,
+          "preset_id": null,
+          "engine": "original",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 390213
+        },
+        {
+          "version_id": "v1_84a864",
+          "version_number": 1,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-18T18:10:09.429487+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_9bdc905787b3_v1_84a864.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_9bdc905787b3_v1_84a864_thumb.jpg",
+          "prompt": "Test synthetic edit",
+          "preset_id": null,
+          "engine": "unit_test",
+          "parameters": {},
+          "dimensions": [
+            200,
+            200
+          ],
+          "size_bytes": 1306
+        },
+        {
+          "version_id": "v2_fa31b5",
+          "version_number": 2,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-18T18:11:03.761952+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_9bdc905787b3_v2_fa31b5.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_9bdc905787b3_v2_fa31b5_thumb.jpg",
+          "prompt": "Test synthetic edit",
+          "preset_id": null,
+          "engine": "unit_test",
+          "parameters": {},
+          "dimensions": [
+            200,
+            200
+          ],
+          "size_bytes": 1306
+        },
+        {
+          "version_id": "v3_9a84c7",
+          "version_number": 3,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-18T18:11:33.592797+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_9bdc905787b3_v3_9a84c7.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_9bdc905787b3_v3_9a84c7_thumb.jpg",
+          "prompt": "Test synthetic edit",
+          "preset_id": null,
+          "engine": "unit_test",
+          "parameters": {},
+          "dimensions": [
+            200,
+            200
+          ],
+          "size_bytes": 1306
+        },
+        {
+          "version_id": "v4_d36703",
+          "version_number": 4,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-18T18:12:05.086347+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_9bdc905787b3_v4_d36703.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_9bdc905787b3_v4_d36703_thumb.jpg",
+          "prompt": "Test synthetic edit",
+          "preset_id": null,
+          "engine": "unit_test",
+          "parameters": {},
+          "dimensions": [
+            200,
+            200
+          ],
+          "size_bytes": 1306
+        }
+      ],
+      "has_embedding": true,
+      "embedding_provider": "gemini_gemini-embedding-001",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 390213
+    },
+    {
+      "id": "img_d706e58824c0",
+      "title": "Golden Retriever Puppy",
+      "original_filename": "golden_retriever.jpg",
+      "mime_type": "image/jpeg",
+      "created_at": "2026-10-18T18:06:21.472171+00:00",
+      "updated_at": "2026-10-20T17:07:10.319316+00:00",
+      "caption": "A happy golden retriever sits on green grass in a park filled with vibrant autumn trees with orange and yellow foliage. The lighting is warm and natural, casting a golden glow over the scene. In the background, blurred figures walk along a path, enhancing the lively outdoor atmosphere.",
+      "short_title": "Golden Retriever in Autumn Park",
+      "tags": [
+        "golden retriever",
+        "dog",
+        "autumn",
+        "fall foliage",
+        "park",
+        "green grass",
+        "trees",
+        "sunlight",
+        "outdoor",
+        "happy dog",
+        "walking people",
+        "nature"
+      ],
+      "primary_colors": [
+        "#f9f6aa",
+        "#ba7611",
+        "#c8a124",
+        "#d9c436"
+      ],
+      "dominant_mood": "warm and joyful",
+      "active_version_id": "v1_42a447",
+      "versions": [
+        {
+          "version_id": "v0",
+          "version_number": 0,
+          "parent_version_id": null,
+          "created_at": "2026-10-18T18:06:21.472171+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\originals\\img_d706e58824c0_v0.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_d706e58824c0_v0_thumb.jpg",
+          "prompt": null,
+          "preset_id": null,
+          "engine": "original",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 478359
+        },
+        {
+          "version_id": "v1_42a447",
+          "version_number": 1,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-18T18:06:31.103690+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_d706e58824c0_v1_42a447.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_d706e58824c0_v1_42a447_thumb.jpg",
+          "prompt": "Cast a warm, dramatic golden hour sunlight across the scene, creating long soft shadows, warm amber highlights, and glowing atmospheric dusk tones.",
+          "preset_id": "golden_hour",
+          "engine": "local_photographic_engine",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 508038
+        }
+      ],
+      "has_embedding": true,
+      "embedding_provider": "gemini_gemini-embedding-001",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 478359
+    },
+    {
+      "id": "img_876a5d9a4119",
+      "title": "Golden Hour Outdoor Portrait",
+      "original_filename": "outdoor_portrait.jpg",
+      "mime_type": "image/jpeg",
+      "created_at": "2026-10-18T18:06:21.588467+00:00",
+      "updated_at": "2026-10-20T17:07:04.343003+00:00",
+      "caption": "A young woman with wavy hair is smiling warmly while standing on a tree-lined pathway in a park. She is dressed in a rust-colored jacket over a dark green top and holds a notebook and smartphone. The lighting is natural and golden, creating a warm glow that enhances the autumnal colors of the background foliage and softly blurs the people and greenery behind her.",
+      "short_title": "Smiling Woman in Park",
+      "tags": [
+        "woman",
+        "smiling",
+        "park",
+        "outdoor",
+        "autumn",
+        "notebook",
+        "smartphone",
+        "rust jacket",
+        "green top",
+        "wavy hair",
+        "nature",
+        "pathway"
+      ],
+      "primary_colors": [
+        "#774922",
+        "#2f2d15",
+        "#bca686"
+      ],
+      "dominant_mood": "warm and cheerful",
+      "active_version_id": "v0",
+      "versions": [
+        {
+          "version_id": "v0",
+          "version_number": 0,
+          "parent_version_id": null,
+          "created_at": "2026-10-18T18:06:21.588467+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\originals\\img_876a5d9a4119_v0.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_876a5d9a4119_v0_thumb.jpg",
+          "prompt": null,
+          "preset_id": null,
+          "engine": "original",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 361205
+        }
+      ],
+      "has_embedding": true,
+      "embedding_provider": "gemini_gemini-embedding-001",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 361205
+    },
+    {
+      "id": "img_e655995bd98d",
+      "title": "Alpine Peak at Sunset",
+      "original_filename": "sunset_mountain.jpg",
+      "mime_type": "image/jpeg",
+      "created_at": "2026-10-18T18:06:21.725717+00:00",
+      "updated_at": "2026-10-20T17:07:23.354220+00:00",
+      "caption": "A striking mountain peak, likely the Matterhorn, illuminated by a vibrant orange and red sunset. The fiery sky casts a warm glow over the rocky terrain and is beautifully reflected in a still alpine lake in the foreground. The scene captures a dramatic contrast between the rugged mountains and the intense, colorful sky.",
+      "short_title": "Fiery Mountain Sunset",
+      "tags": [
+        "mountain",
+        "sunset",
+        "Matterhorn",
+        "alpine lake",
+        "reflection",
+        "rocky terrain",
+        "snow patches",
+        "vibrant sky",
+        "orange clouds",
+        "dramatic lighting",
+        "nature",
+        "landscape"
+      ],
+      "primary_colors": [
+        "#e97233",
+        "#fede54",
+        "#4e2511",
+        "#f8a53b"
+      ],
+      "dominant_mood": "dramatic",
+      "active_version_id": "v2_739484",
+      "versions": [
+        {
+          "version_id": "v0",
+          "version_number": 0,
+          "parent_version_id": null,
+          "created_at": "2026-10-18T18:06:21.725717+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\originals\\img_e655995bd98d_v0.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_e655995bd98d_v0_thumb.jpg",
+          "prompt": null,
+          "preset_id": null,
+          "engine": "original",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 408623
+        },
+        {
+          "version_id": "v1_0e73ca",
+          "version_number": 1,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-18T18:16:42.043753+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_e655995bd98d_v1_0e73ca.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_e655995bd98d_v1_0e73ca_thumb.jpg",
+          "prompt": "Cast a warm, dramatic golden hour sunlight across the scene, creating long soft shadows, warm amber highlights, and glowing atmospheric dusk tones.",
+          "preset_id": "golden_hour",
+          "engine": "local_photographic_engine",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 435274
+        },
+        {
+          "version_id": "v2_739484",
+          "version_number": 2,
+          "parent_version_id": "v1_0e73ca",
+          "created_at": "2026-10-18T18:16:49.969422+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_e655995bd98d_v2_739484.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_e655995bd98d_v2_739484_thumb.jpg",
+          "prompt": "Enhance image clarity, dynamic range, and aesthetic visual balance.",
+          "preset_id": null,
+          "engine": "local_semantic_filter_engine",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 488071
+        }
+      ],
+      "has_embedding": true,
+      "embedding_provider": "gemini_gemini-embedding-001",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 408623
+    },
+    {
+      "id": "img_d1282d911ec2",
+      "title": "Tropical Sunset Beach",
+      "original_filename": "tropical_beach.jpg",
+      "mime_type": "image/jpeg",
+      "created_at": "2026-10-18T18:06:21.853764+00:00",
+      "updated_at": "2026-10-20T18:11:16.180410+00:00",
+      "caption": "A serene tropical beach scene at sunset, featuring golden light reflecting off gentle ocean waves. Tall palm trees lean over the soft sandy shore, casting long shadows. The sky is a blend of warm orange, pink, and purple hues against distant hills, creating a tranquil and inviting atmosphere.",
+      "short_title": "Tropical Beach Sunset",
+      "tags": [
+        "tropical",
+        "beach",
+        "sunset",
+        "palm trees",
+        "ocean",
+        "sand",
+        "waves",
+        "sky",
+        "sunlight",
+        "shoreline",
+        "tropical landscape",
+        "scenic"
+      ],
+      "primary_colors": [
+        "#9a8984",
+        "#f4d0a5",
+        "#d9b39b",
+        "#b7a097"
+      ],
+      "dominant_mood": "serene",
+      "active_version_id": "v1_67ef01",
+      "versions": [
+        {
+          "version_id": "v0",
+          "version_number": 0,
+          "parent_version_id": null,
+          "created_at": "2026-10-18T18:06:21.853764+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\originals\\img_d1282d911ec2_v0.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_d1282d911ec2_v0_thumb.jpg",
+          "prompt": null,
+          "preset_id": null,
+          "engine": "original",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 463814
+        },
+        {
+          "version_id": "v1_67ef01",
+          "version_number": 1,
+          "parent_version_id": "v0",
+          "created_at": "2026-10-20T18:11:16.180410+00:00",
+          "file_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\versions\\img_d1282d911ec2_v1_67ef01.jpg",
+          "thumbnail_path": "D:\\sem5\\saras ai\\Image Search\\data\\images\\thumbnails\\img_d1282d911ec2_v1_67ef01_thumb.jpg",
+          "prompt": "Cast a warm, dramatic golden hour sunlight across the scene, creating long soft shadows, warm amber highlights, and glowing atmospheric dusk tones.",
+          "preset_id": "golden_hour",
+          "engine": "local_photographic_engine",
+          "parameters": {},
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "size_bytes": 491878
+        }
+      ],
+      "has_embedding": true,
+      "embedding_provider": "gemini_gemini-embedding-001",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 463814
+    }
+  ]
+}

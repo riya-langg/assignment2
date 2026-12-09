@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina AI Studio | Vector Search & Generative Image Editing</title>
+  <meta name="description" content="AI-powered image search and editing platform using vector embeddings, ChromaDB, FAISS, and iterative version history.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-icon">✨</div>
+      <div class="brand-title">Lumina AI Studio</div>
+      <span class="brand-badge">Week 3 MVP</span>
+    </a>
+
+    <div class="nav-actions">
+      <!-- Vector Database Switcher -->
+      <div class="vector-badge-select" title="Active Vector Retrieval Backend">
+        <span class="status-dot"></span>
+        <span>Vector DB:</span>
+        <select id="vector-backend-select">
+          <option value="chroma">ChromaDB (Local Persistent)</option>
+          <option value="faiss">FAISS (Flat IP)</option>
+          <option value="json">JSON Vector Index</option>
+        </select>
+      </div>
+
+      <!-- Quick System Specs Modal Button -->
+      <button class="btn btn-secondary" onclick="openModal('arch-modal')" title="System Architecture Diagram">
+        📐 Architecture
+      </button>
+
+      <!-- Upload Button -->
+      <button class="btn btn-primary" onclick="openModal('upload-modal')">
+        📤 Upload Image
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero & Natural Language Search Section -->
+  <section class="hero-section">
+    <h1 class="hero-title">Multimodal Search & AI Image Studio</h1>
+    <p class="hero-subtitle">
+      Search your entire visual library using natural language semantic queries,
+      transform visuals with AI presets, and manage non-destructive version lineages.
+    </p>
+
+    <!-- Natural Language Search Bar -->
+    <div class="search-container">
+      <div class="search-bar-wrapper">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Search by caption or concept (e.g., 'sunset', 'mountain', 'coffee desk', 'golden retriever')..." 
+          autocomplete="off"
+        />
+        <button class="search-clear-btn" id="search-clear-btn" onclick="document.getElementById('search-input').value=''; executeSearch('');">✕</button>
+        <button class="btn btn-accent search-submit-btn" onclick="executeSearch(document.getElementById('search-input').value)">
+          Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Suggested Quick Query Chips -->
+    <div class="quick-tags">
+      <span class="tag-label">Try searching:</span>
+      <button class="tag-chip" data-tag="sunset">🌅 sunset</button>
+      <button class="tag-chip" data-tag="mountain">🏔️ mountain</button>
+      <button class="tag-chip" data-tag="tropical beach">🏖️ tropical beach</button>
+      <button class="tag-chip" data-tag="coffee desk">☕ coffee desk</button>
+      <button class="tag-chip" data-tag="golden retriever puppy">🐶 golden retriever</button>
+      <button class="tag-chip" data-tag="golden hour portrait">👩 portrait</button>
+    </div>
+  </section>
+
+  <!-- Main Image Gallery Section -->
+  <main class="container">
+    <div class="section-header">
+      <div class="section-title">
+        <span>🖼️ Image Library</span>
+        <span id="gallery-loader" style="display: none; font-size: 0.9rem; color: var(--accent-cyan);">• Updating...</span>
+      </div>
+      <div class="search-status-bar">
+        <span id="search-status">Loading library images...</span>
+        <span>•</span>
+        <span>Images: <strong id="stat-total-images">0</strong></span>
+        <span>•</span>
+        <span>Versions: <strong id="stat-total-versions">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Gallery Grid of Cards -->
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Dynamically populated by app.js -->
+    </div>
+  </main>
+
+  <!-- AI Studio & Image Editor Modal -->
+  <div class="modal-overlay" id="studio-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title" id="studio-title">✨ AI Image Studio</div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <button class="btn btn-secondary" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3);" onclick="deleteImage(state.selectedImage?.id)">
+            🗑️ Delete
+          </button>
+          <button class="modal-close-btn" onclick="closeModal('studio-modal')">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Image Canvas with Interactive Comparison Slider -->
+        <div class="studio-canvas-area">
+          <div class="compare-container" id="compare-container">
+            <img id="compare-after" class="compare-img-after" alt="Edited Version" />
+            <div class="compare-img-before-wrap" id="compare-before-wrap">
+              <img id="compare-before" class="compare-img-before" alt="Original Version" />
+            </div>
+            <div class="compare-handle" id="compare-handle">↔</div>
+            <div class="compare-label left">Original (v0)</div>
+            <div class="compare-label right">Current Active</div>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem;">
+            💡 Drag slider left/right to compare Before vs. After
+          </p>
+        </div>
+
+        <!-- Right: AI Editing Controls & Version History Tree -->
+        <div class="studio-controls-area">
+          <!-- Curated Presets -->
+          <div>
+            <div class="control-group-title">⚡ 1-Click AI Presets</div>
+            <div class="preset-grid" id="presets-list">
+              <!-- Dynamically populated presets -->
+            </div>
+          </div>
+
+          <!-- Custom Natural Language Prompt -->
+          <div>
+            <div class="control-group-title">💬 Natural Language Instruction</div>
+            <div class="prompt-box">
+              <textarea 
+                id="custom-prompt-input" 
+                class="prompt-textarea" 
+                placeholder="e.g. 'Add dramatic sunset clouds and warm reflection on the lake' or 'Remove distracting background elements'"
+              ></textarea>
+              
+              <div style="display: flex; gap: 0.5rem;">
+                <select id="engine-select" class="btn btn-secondary" style="flex: 1; font-size: 0.75rem;">
+                  <option value="auto">Auto Engine (Cloud / Local)</option>
+                  <option value="openai">OpenAI DALL-E 3</option>
+                  <option value="local">Local Photographic Engine</option>
+                </select>
+                <button class="btn btn-primary" id="apply-edit-btn" style="flex: 1;">
+                  ✨ Transform
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Version History Timeline -->
+          <div style="flex: 1;">
+            <div class="control-group-title">📜 Version History Tree</div>
+            <div class="version-timeline" id="version-timeline">
+              <!-- Dynamically populated version cards -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay" id="upload-modal">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title">📤 Upload New Image</div>
+        <button class="modal-close-btn" onclick="closeModal('upload-modal')">✕</button>
+      </div>
+      <form id="upload-form" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+        <div>
+          <label style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Select Image File</label>
+          <input type="file" id="upload-file-input" accept="image/jpeg,image/png,image/webp" required style="width: 100%; font-size: 0.85rem; color: var(--text-secondary);" />
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Title (Optional)</label>
+          <input type="text" id="upload-title-input" class="search-input" style="background: var(--bg-tertiary); padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); width: 100%;" placeholder="e.g., Sunset in Kyoto" />
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">
+          ⚡ The backend automatically analyzes visual features, generates captions/tags, and indexes dense vector embeddings upon upload.
+        </p>
+        <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">
+          🚀 Upload & Index
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Architecture Specs Modal -->
+  <div class="modal-overlay" id="arch-modal">
+    <div class="modal-container" style="max-width: 850px; max-height: 85vh; overflow-y: auto;">
+      <div class="modal-header">
+        <div class="modal-title">📐 Lumina AI Studio — Architecture & Pipeline</div>
+        <button class="modal-close-btn" onclick="closeModal('arch-modal')">✕</button>
+      </div>
+      <div style="padding: 1.75rem;">
+        <div class="arch-card">
+          <span class="arch-step-badge">Phase 1: Ingestion & Validation</span>
+          <h4 style="margin-bottom: 0.25rem;">Storage & Image Metadata Normalization</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Images are validated via PIL, saved into <code>originals/</code>, downscaled into 320px Lanczos thumbnails, and logged with initial version snapshot <code>v0</code> in atomic <code>metadata.json</code>.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <span class="arch-step-badge">Phase 2: Vision Captioning & Tagging</span>
+          <h4 style="margin-bottom: 0.25rem;">Semantic Concept & Atmosphere Extraction</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Images are parsed using OpenAI GPT-4o-mini / Gemini Vision / Local color quantization heuristics to extract full natural language captions, semantic tags, dominant hex color palettes, and mood descriptors.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <span class="arch-step-badge">Phase 3: Vector Embeddings & Indexing</span>
+          <h4 style="margin-bottom: 0.25rem;">Multi-Provider Vector Pipeline</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Composite document vectors are generated via OpenAI (<code>text-embedding-3-small</code>, 1536-dim), Gemini (<code>text-embedding-004</code>, 768-dim), or Local Dense Subword Vectorizer (384-dim). Normalized vectors are indexed into ChromaDB, FAISS FlatIP, and JSON Vector index.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <span class="arch-step-badge">Phase 4: Natural Language Retrieval</span>
+          <h4 style="margin-bottom: 0.25rem;">Hybrid Semantic & Lexical Fusion</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            User queries like <em>"sunset over mountain"</em> or <em>"dog in park"</em> are vectorized and matched using cosine similarity, augmented with exact lexical tag boosting (RRF), yielding high-confidence ranked results with percentage match badges.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <span class="arch-step-badge">Phase 5: Generative Studio & Version Lineage</span>
+          <h4 style="margin-bottom: 0.25rem;">Non-Destructive Branching Edit History</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Transformations produce distinct version files (<code>v1</code>, <code>v2</code>...) with parent pointers, prompt records, and individual thumbnails. Users can switch active versions, compare before/after via the interactive slider, or download any historical version.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript Client App -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
